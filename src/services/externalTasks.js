@@ -1,0 +1,55 @@
+// Consumes the external "todos" API (JSONPlaceholder by default) and maps it to PulseWorks tasks.
+import { z } from "zod";
+import { env } from "../config/env.js";
+import { safeGetJson } from "./apiClient.js";
+import { inDaysISO } from "../lib/dates.js";
+
+const todoSchema = z.object({
+  id: z.number().int().positive(),
+  userId: z.number().int().positive(),
+  title: z.string().max(300),
+  completed: z.boolean(),
+});
+const todoListSchema = z.array(todoSchema).max(200);
+
+// Remove control characters; React escapes HTML on render, this keeps stored data clean too.
+const clean = (s) => s.replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim();
+const capitalise = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
+
+const PRIORITY_CYCLE = ["low", "medium", "high", "critical"];
+
+export function mapTodoToTask(todo, defaultPriority = "medium") {
+  const title = capitalise(clean(todo.title)).slice(0, 80);
+  if (title.length < 3) return null;
+  return {
+    title,
+    description: "Imported from external API.",
+    assignee: `Team member ${todo.userId}`,
+    priority: PRIORITY_CYCLE.includes(defaultPriority) ? defaultPriority : "medium",
+    status: todo.completed ? "done" : "todo",
+    dueDate: inDaysISO(1 + (todo.id % 14)),
+    tags: ["imported"],
+    externalId: `todo-${todo.id}`,
+  };
+}
+
+export async function fetchExternalTasks({ limit = 8, defaultPriority, signal } = {}) {
+  const n = Math.min(Math.max(Math.trunc(Number(limit)) || 8, 1), 20);
+  const todos = await safeGetJson(`${env.externalApi.baseUrl}/todos?_limit=${n}`, {
+    schema: todoListSchema,
+    signal,
+  });
+  return todos.map((t) => mapTodoToTask(t, defaultPriority)).filter(Boolean);
+}
+
+/** Lightweight connectivity probe used by the Settings page. */
+export async function pingExternalApi({ signal } = {}) {
+  const started = performance.now();
+  await safeGetJson(`${env.externalApi.baseUrl}/todos/1`, {
+    schema: todoSchema,
+    signal,
+    useCache: false,
+    retries: 0,
+  });
+  return Math.round(performance.now() - started);
+}
