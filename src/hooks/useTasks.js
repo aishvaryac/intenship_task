@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
+<<<<<<< HEAD
 import { z } from "zod";
 import { PRIORITIES, STATUSES } from "../schemas/taskSchema.js";
+=======
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
 
 const KEY = "pulseworks.tasks.v1";
 
@@ -27,6 +30,7 @@ const seed = [
   },
 ];
 
+<<<<<<< HEAD
 // localStorage is user-editable and can be corrupted or written by an older version, so
 // every stored task is re-validated; bad entries are dropped instead of crashing the UI.
 const storedTask = z.object({
@@ -51,6 +55,12 @@ function load() {
       const r = storedTask.safeParse(t);
       return r.success ? [r.data] : [];
     });
+=======
+function load() {
+  try {
+    const stored = localStorage.getItem(KEY);
+    return stored ? JSON.parse(stored) : seed;
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
   } catch {
     return seed;
   }

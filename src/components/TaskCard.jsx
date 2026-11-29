@@ -1,5 +1,8 @@
 import { STATUSES } from "../schemas/taskSchema.js";
+<<<<<<< HEAD
 import { todayISO } from "../lib/dates.js";
+=======
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
 
 const STATUS_LABEL = {
   todo: "To do",
@@ -10,7 +13,11 @@ const STATUS_LABEL = {
 
 export default function TaskCard({ task, onStatusChange, onDelete }) {
   const { id, title, description, assignee, priority, status, dueDate, tags = [] } = task;
+<<<<<<< HEAD
   const overdue = status !== "done" && dueDate && dueDate < todayISO();
+=======
+  const overdue = status !== "done" && dueDate && dueDate < new Date().toISOString().slice(0, 10);
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
 
   return (
     <article className={`task-card task-card--${priority}`}>

@@ -18,12 +18,15 @@ role-based auth, real-time collaboration and RAG document AI.
   timeout + cancel, bounded retries with backoff (GET, 5xx/429/network only), no redirects, content-type and size checks,
   Zod validation of every response, user-safe error messages, 60s cache
 
+<<<<<<< HEAD
 ## Day 2 hardening (review pass)
 - API client now enforces the 1 MB cap **while streaming** (byte-counted, stream cancelled), not after the whole body is buffered
 - Errors that occur mid-download (timeout / dropped connection / cancel) map to friendly messages
 - Tasks loaded from `localStorage` are re-validated with Zod; corrupt entries are dropped instead of crashing the Tasks page
 - "Today", overdue and the due-date check use the user's **local** date (`src/lib/dates.js`) instead of UTC
 
+=======
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
 ## Run
 ```bash
 git init
@@ -39,7 +42,10 @@ src/
   services/                apiClient (hardened fetch), externalTasks (API -> tasks mapping)
   pages/                   Dashboard, Tasks, Analytics, Settings
   lib/stats.js             analytics calculations
+<<<<<<< HEAD
   lib/dates.js             local-date helpers
+=======
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
   schemas/settingsSchema.js
   schemas/taskSchema.js    Zod task schema
   hooks/                   useTasks, useSettings, useRoute, useAsync, useSystemStatus

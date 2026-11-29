@@ -1,9 +1,17 @@
 import { z } from "zod";
+<<<<<<< HEAD
 import { todayISO } from "../lib/dates.js";
+=======
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
 
 export const PRIORITIES = ["low", "medium", "high", "critical"];
 export const STATUSES = ["todo", "in_progress", "review", "done"];
 
+<<<<<<< HEAD
+=======
+const todayISO = () => new Date().toISOString().slice(0, 10);
+
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
 export const taskSchema = z.object({
   title: z
     .string({ required_error: "Title is required" })

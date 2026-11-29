@@ -1,4 +1,9 @@
+<<<<<<< HEAD
 import { todayISO as today, inDaysISO as inDays } from "./dates.js";
+=======
+const today = () => new Date().toISOString().slice(0, 10);
+const inDays = (n) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
 
 const countBy = (items, key, order) => {
   const map = {};
