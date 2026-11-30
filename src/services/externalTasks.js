@@ -2,7 +2,14 @@
 import { z } from "zod";
 import { env } from "../config/env.js";
 import { safeGetJson } from "./apiClient.js";
+<<<<<<< HEAD
 import { inDaysISO } from "../lib/dates.js";
+=======
+<<<<<<< HEAD
+import { inDaysISO } from "../lib/dates.js";
+=======
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
+>>>>>>> c47381f9020c06bf4acc2fe0f4fccc16a2a032a2
 
 const todoSchema = z.object({
   id: z.number().int().positive(),
@@ -16,6 +23,13 @@ const todoListSchema = z.array(todoSchema).max(200);
 const clean = (s) => s.replace(/[\u0000-\u001F\u007F]/g, " ").replace(/\s+/g, " ").trim();
 const capitalise = (s) => (s ? s[0].toUpperCase() + s.slice(1) : s);
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+const isoInDays = (n) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
+>>>>>>> c47381f9020c06bf4acc2fe0f4fccc16a2a032a2
 const PRIORITY_CYCLE = ["low", "medium", "high", "critical"];
 
 export function mapTodoToTask(todo, defaultPriority = "medium") {
@@ -27,7 +41,15 @@ export function mapTodoToTask(todo, defaultPriority = "medium") {
     assignee: `Team member ${todo.userId}`,
     priority: PRIORITY_CYCLE.includes(defaultPriority) ? defaultPriority : "medium",
     status: todo.completed ? "done" : "todo",
+<<<<<<< HEAD
     dueDate: inDaysISO(1 + (todo.id % 14)),
+=======
+<<<<<<< HEAD
+    dueDate: inDaysISO(1 + (todo.id % 14)),
+=======
+    dueDate: isoInDays(1 + (todo.id % 14)),
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
+>>>>>>> c47381f9020c06bf4acc2fe0f4fccc16a2a032a2
     tags: ["imported"],
     externalId: `todo-${todo.id}`,
   };

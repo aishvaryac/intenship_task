@@ -64,6 +64,10 @@ const sleep = (ms, signal) =>
     );
   });
 
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c47381f9020c06bf4acc2fe0f4fccc16a2a032a2
 const tooLarge = () => new ApiError("The response was too large.", { code: "too_large" });
 
 // Reads the body while counting BYTES, and aborts as soon as the limit is crossed, so a
@@ -95,6 +99,21 @@ async function readLimitedText(res) {
     text += decoder.decode(value, { stream: true });
   }
   return text + decoder.decode();
+<<<<<<< HEAD
+=======
+=======
+async function readLimitedText(res) {
+  const declared = Number(res.headers.get("content-length"));
+  if (declared && declared > MAX_BYTES) {
+    throw new ApiError("The response was too large.", { code: "too_large" });
+  }
+  const text = await res.text();
+  if (text.length > MAX_BYTES) {
+    throw new ApiError("The response was too large.", { code: "too_large" });
+  }
+  return text;
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
+>>>>>>> c47381f9020c06bf4acc2fe0f4fccc16a2a032a2
 }
 
 async function attempt(url, { signal, timeoutMs }) {
@@ -142,6 +161,10 @@ async function attempt(url, { signal, timeoutMs }) {
     if (!type.toLowerCase().includes("json")) {
       throw new ApiError("The server returned an unexpected content type.", { code: "bad_content" });
     }
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+>>>>>>> c47381f9020c06bf4acc2fe0f4fccc16a2a032a2
     let text;
     try {
       text = await readLimitedText(res);
@@ -154,6 +177,12 @@ async function attempt(url, { signal, timeoutMs }) {
       }
       throw new ApiError("The connection was interrupted.", { code: "network", retryable: true });
     }
+<<<<<<< HEAD
+=======
+=======
+    const text = await readLimitedText(res);
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
+>>>>>>> c47381f9020c06bf4acc2fe0f4fccc16a2a032a2
     try {
       return JSON.parse(text);
     } catch {

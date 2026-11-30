@@ -1,7 +1,14 @@
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { taskSchema, taskFormDefaults, PRIORITIES, STATUSES } from "../schemas/taskSchema.js";
+<<<<<<< HEAD
 import { todayISO } from "../lib/dates.js";
+=======
+<<<<<<< HEAD
+import { todayISO } from "../lib/dates.js";
+=======
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
+>>>>>>> c47381f9020c06bf4acc2fe0f4fccc16a2a032a2
 
 function Field({ label, error, children, hint }) {
   return (
@@ -36,7 +43,15 @@ export default function TaskForm({ onSubmit, onCancel, defaultPriority }) {
     reset(defaults);
   };
 
+<<<<<<< HEAD
   const today = todayISO();
+=======
+<<<<<<< HEAD
+  const today = todayISO();
+=======
+  const today = new Date().toISOString().slice(0, 10);
+>>>>>>> 7bd719004e245725aa4bbc4199b6e91fbab56221
+>>>>>>> c47381f9020c06bf4acc2fe0f4fccc16a2a032a2
 
   return (
     <form className="task-form" onSubmit={handleSubmit(submit)} noValidate>
