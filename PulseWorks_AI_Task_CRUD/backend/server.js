@@ -4,6 +4,7 @@ const dotenv = require('dotenv');
 const path = require('path');
 const helmet = require('helmet');
 const cors = require('cors');
+const cookieParser = require('cookie-parser');
 
 // LOAD ENVIRONMENT VARIABLES
 const envResult = dotenv.config({
@@ -24,6 +25,7 @@ const errorHandler = require('./middleware/errorMiddleware');
 
 // IMPORT ROUTES
 const taskRoutes = require('./routes/taskRoutes');
+const authRoutes = require('./routes/authRoutes');
 const uploadRoutes = require('./routes/uploadRoutes');
 
 // INITIALIZE EXPRESS
@@ -34,16 +36,19 @@ app.use(helmet());
 
 // CORS CONFIGURATION
 app.use(cors({
-    origin: 'http://localhost:5173',
-    methods: ['GET', 'POST', 'PUT', 'DELETE'],
+    origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173',
+    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization'],
     credentials: true
 }));
 
 // BODY PARSING
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 
-// TASK ROUTES
+// AUTH AND TASK ROUTES
+app.use('/auth', authRoutes);
 app.use('/tasks', taskRoutes);
 
 // UPLOAD ROUTE
@@ -69,6 +74,7 @@ app.use(errorHandler);
 const startServer = async () => {
     try {
         await connectDB();
+        await require('./utils/seedAdmin')();
 
         const PORT = process.env.PORT || 3000;
 

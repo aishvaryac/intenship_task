@@ -22,6 +22,12 @@ const taskSchema = new mongoose.Schema(
             enum: ['low', 'medium', 'high'],
             default: 'medium'
         },
+        user: {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: 'User',
+            required: true,
+            index: true
+        },
         // Cloudinary HTTPS URL of the attached image
         attachment: {
             type: String,
