@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import TaskCard from "../components/TaskCard.jsx";
 import TaskForm from "../components/TaskForm.jsx";
+import TaskSummary from "../components/TaskSummary.jsx";
 import { PRIORITIES, STATUSES } from "../schemas/taskSchema.js";
 import { fetchExternalTasks } from "../services/externalTasks.js";
 import { useAsync } from "../hooks/useAsync.js";
@@ -89,6 +90,8 @@ export default function TasksPage({
           <TaskForm onSubmit={onCreate} onCancel={() => onShowForm(false)} defaultPriority={settings.defaultPriority} />
         </section>
       )}
+
+      <TaskSummary key={JSON.stringify(tasks)} tasks={tasks} />
 
       <div className="filters" role="group" aria-label="Filters">
         <label>

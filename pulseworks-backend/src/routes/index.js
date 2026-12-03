@@ -3,6 +3,7 @@ import mongoose from "mongoose";
 import { limitWrites } from "../middleware/security.js";
 import taskRoutes from "./task.routes.js";
 import userRoutes from "./user.routes.js";
+import aiRoutes from "./ai.routes.js";
 
 const router = Router();
 
@@ -14,5 +15,6 @@ router.get("/health", (_req, res) => {
 router.use(limitWrites); // tighter rate limit for POST / PATCH / DELETE
 router.use("/tasks", taskRoutes);
 router.use("/users", userRoutes);
+router.use("/ai", aiRoutes);
 
 export default router;

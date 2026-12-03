@@ -45,6 +45,9 @@ curl -X PATCH localhost:4000/api/tasks/<id> -H 'Content-Type: application/json' 
 ```
 Task JSON matches the frontend model (`id, title, description, assignee, priority, status, dueDate, tags`).
 
+## AI Task Auto-Summarizer
+`POST /api/ai/summarize` with `{ today, tasks: [{ title, description?, status, priority, dueDate }] }` (1-20 tasks). Set `AI_API_URL`, `AI_API_KEY`, `AI_MODEL` in `.env`. Limits: 5/min per IP and 100/hour overall, on top of the global write limit. Task text is sent to the AI provider.
+
 ## Known limits (planned for the auth day)
 - **No authentication yet**: every endpoint is open. `role`/`isActive` and password changes are deliberately not writable through the API until JWT auth + RBAC exist.
 - Add `Authorization` to CORS `allowedHeaders` when JWT is introduced.
