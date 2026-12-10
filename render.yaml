@@ -1,0 +1,39 @@
+# Render Blueprint: New + > Blueprint > select this repo.
+services:
+  - type: web
+    name: pulseworks-api
+    runtime: node
+    rootDir: backend
+    plan: free
+    region: singapore          # pick the region closest to your Atlas cluster
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 20
+      - key: JWT_SECRET
+        generateValue: true     # Render generates a long random secret
+      - key: BCRYPT_SALT_ROUNDS
+        value: 12
+      - key: COOKIE_SECURE
+        value: true
+      - key: COOKIE_SAME_SITE
+        value: none
+      - key: MONGO_URI          # Atlas mongodb+srv:// string
+        sync: false
+      - key: CLIENT_URL         # https://<your-app>.vercel.app
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: nvidia/nemotron-3-ultra-550b-a55b:free
