@@ -1,0 +1,6 @@
+{
+  "name": "PulseWorks AI",
+  "description": "Full-stack secure task workspace with MongoDB Atlas, RBAC authentication, Cloudinary uploads, rate-limited AI summarization, RAG document Q&A, and Socket.IO live feeds.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

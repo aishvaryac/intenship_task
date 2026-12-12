@@ -1,0 +1,45 @@
+PULSEWORKS SOCKET.IO ABOUT PAGE DEMO
+====================================
+
+WHAT WAS ADDED
+- backend/server.js now creates an HTTP server and attaches Socket.IO.
+- The backend listens for the About page event: about:send-message.
+- The frontend has src/services/socket.js.
+- The About page renders src/components/SendMessage.jsx.
+- Clicking "Send Message to Server" sends the message to Node.js.
+- The backend terminal prints the client's Socket.IO ID and message.
+- The browser displays the server acknowledgement and Socket.IO ID.
+
+IMPORTANT: ENVIRONMENT FILES
+The original uploaded project contained real service credentials. They are NOT
+included in this ZIP. Create backend/.env using backend/.env.example and enter
+your own valid credentials. Do not share the .env file.
+
+Also create front/.env only if you want to override the default Socket.IO URL.
+You can copy front/.env.example to front/.env.
+
+RUN ON WINDOWS (TWO TERMINALS)
+
+Terminal 1 - Backend:
+  cd backend
+  npm install
+  npm start
+
+Terminal 2 - Frontend:
+  cd front
+  npm install
+  npm run dev
+
+Open the Vite URL printed in the frontend terminal (normally
+http://localhost:5173), then click About in the navbar.
+
+EXPECTED BACKEND LOGS
+  [Socket.IO] Client connected
+  [Socket.IO] Socket ID: <generated-id>
+  [Socket.IO] About page message received
+  [Socket.IO] Client Socket ID: <same-id>
+  [Socket.IO] Message: Hello Server!
+
+The Socket.IO demo works independently of MongoDB. Other project features that
+use MongoDB, Cloudinary, JWT, or OpenRouter still require their own valid values
+in backend/.env.
